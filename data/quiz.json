@@ -13,58 +13,82 @@
     "retry": "Torna-ho a provar",
     "hint": "Dona'm una pista"
   },
+  "correctImage": "img/bien.jpeg",
   "questions": [
     {
-      "question": "Per escalfar: què no pot faltar per Sant Esteve?",
+      "kicker": "TEST DE MEMÒRIA:",
+      "question": "On es va fer aquesta foto?",
+      "image": "img/01.jpeg",
+      "correctImage": "img/bien1.jpeg",
+      "wrongImage": "img/mal1.jpeg",
       "answers": [
-        { "type": "text", "label": "Canelons", "correct": true, "reply": "Evidentment. Sense canelons no hi ha Sant Esteve." },
-        { "type": "text", "label": "Sushi", "correct": false, "reply": "Sushi? En aquesta casa no, gràcies." },
-        { "type": "text", "label": "Una amanida trista", "correct": false, "reply": "Ningú ha demanat mai una amanida per Sant Esteve." }
+        { "type": "text", "label": "Tossa de Mar", "correct": false, "reply": "Tossa és preciosa, però no era aquí. Fixa't en les roques." },
+        { "type": "text", "label": "Cap de Creus", "correct": true, "reply": "Exacte! Cap de Creus. Quina memòria!" },
+        { "type": "text", "label": "Empuriabrava", "correct": false, "reply": "Empuriabrava? Allà hi ha canals, no aquestes muntanyes." },
+        { "type": "text", "label": "Sant Feliu de Guíxols", "correct": false, "reply": "Fred, fred. Una mica més al nord." }
       ]
     },
     {
-      "question": "On t'imagines un dissabte perfecte?",
+      "kicker": "TEST DE MEMÒRIA:",
+      "question": "On es va fer aquesta foto?",
+      "image": "img/02.jpeg",
+      "correctImage": "img/bien2.jpeg",
+      "wrongImage": "img/mal1.jpeg",
       "answers": [
-        { "type": "image", "src": "img/mountain.svg", "label": "Muntanya", "correct": true, "reply": "Aire pur i entrepà a dalt de tot. Apunta't aquesta pista.", "replyImage": "img/mountain.svg" },
-        { "type": "image", "src": "img/beach.svg", "label": "Platja", "correct": false, "reply": "Al desembre, la platja millor en foto." },
-        { "type": "image", "src": "img/sofa.svg", "label": "Sofà", "correct": false, "reply": "Temptador, però no és la resposta." },
-        { "type": "image", "src": "img/city.svg", "label": "Ciutat", "correct": false, "reply": "Massa soroll per a un dissabte perfecte." }
+        { "type": "text", "label": "Verona", "correct": false, "reply": "A prop, a prop! Verona també té castells, però aquí hi havia aigua." },
+        { "type": "text", "label": "Bolzano", "correct": false, "reply": "Massa amunt, cap a les muntanyes. Baixa una mica." },
+        { "type": "text", "label": "Llac de Garda", "correct": true, "reply": "Exacte! Llac de Garda. Quin viatge!" },
+        { "type": "text", "label": "Innsbruck", "correct": false, "reply": "Fred, fred. Això ja és Àustria." }
       ]
     },
     {
-      "question": "Qui canta pitjor als sopars familiars?",
+      "kicker": "TEST DE MEMÒRIA:",
+      "question": "On es va fer aquesta foto?",
+      "image": "img/03.jpeg",
+      "correctImage": "img/bien.jpeg",
+      "wrongImage": "img/mal1.jpeg",
       "answers": [
-        { "type": "text", "label": "Jo, sens dubte", "correct": true, "reply": "Almenys ho reconeixes. Això suma punts." },
-        { "type": "text", "label": "El cunyat", "correct": false, "reply": "Bon intent de passar-li la pilota." },
-        { "type": "text", "label": "Ningú, cantem de meravella", "correct": false, "reply": "Els veïns no hi estan d'acord." }
+        { "type": "text", "label": "Hotel Carlemany", "correct": false, "reply": "Bon hotel, però no era aquest." },
+        { "type": "text", "label": "Hotel Gala", "correct": true, "reply": "Exacte! Hotel Gala. Quina nit!" },
+        { "type": "text", "label": "Hotel Bellavista", "correct": false, "reply": "Bones vistes, però no és la resposta." },
+        { "type": "text", "label": "Hotel Central", "correct": false, "reply": "Massa senzill per a una ocasió així." }
       ]
     },
     {
-      "question": "Pista visual: quin d'aquests llocs amaga alguna cosa per a tu?",
+      "kicker": "TEST DE MEMÒRIA:",
+      "question": "Què estàveu veient?",
+      "image": "img/04.jpeg",
+      "correctImage": "img/bien2.jpeg",
+      "wrongImage": "img/mal1.jpeg",
       "answers": [
-        { "type": "image", "src": "img/city.svg", "label": "Ciutat", "correct": true, "reply": "Calent, calent. Guarda't aquesta pista." },
-        { "type": "image", "src": "img/sofa.svg", "label": "Sofà", "correct": false, "reply": "Allà només hi ha mantes i el comandament de la tele." },
-        { "type": "image", "src": "img/beach.svg", "label": "Platja", "correct": false, "reply": "Fred, fred. I mai més ben dit." },
-        { "type": "image", "src": "img/mountain.svg", "label": "Muntanya", "correct": false, "reply": "Aquesta vegada no cal pujar tan amunt." }
+        { "type": "text", "label": "Polònia", "correct": false, "reply": "Gairebé! Humor sí, però no era a la tele." },
+        { "type": "text", "label": "Toni Albà", "correct": true, "reply": "Exacte! Toni Albà. Quines rialles!" },
+        { "type": "text", "label": "El discurs del rei", "correct": false, "reply": "Massa seriós per a aquella nit." },
+        { "type": "text", "label": "Els Pastorets", "correct": false, "reply": "Aquesta toca per Nadal, però no era aquesta." }
       ]
     },
     {
-      "question": "L'última: qui creus que és el teu amic invisible?",
+      "kicker": "TEST DE MEMÒRIA:",
+      "question": "On es va fer aquesta foto?",
+      "image": "img/05.jpeg",
+      "correctImage": "img/bien1.jpeg",
+      "wrongImage": "img/mal1.jpeg",
       "answers": [
-        { "type": "text", "label": "Algú amb molt bon gust", "correct": true, "reply": "Exacte. I que et coneix molt bé." },
-        { "type": "text", "label": "Algú que se n'ha oblidat", "correct": false, "reply": "Gens ni mica. Fa setmanes que ho prepara." },
-        { "type": "text", "label": "Ni idea", "correct": false, "reply": "Doncs estigues atent a les pistes." }
+        { "type": "text", "label": "Barcelona", "correct": false, "reply": "A prop, però no." },
+        { "type": "text", "label": "Girona", "correct": true, "reply": "Exacte! Girona, a casa." },
+        { "type": "text", "label": "Tarragona", "correct": false, "reply": "Massa al sud." },
+        { "type": "text", "label": "Japó", "correct": false, "reply": "Ja t'agradaria! Una mica més a prop." }
       ]
     }
   ],
   "result": {
-    "title": "Enhorabona!",
-    "text": "Has superat el test. Toca la imatge per descobrir qui t'ha fet l'amic invisible.",
+    "title": "Has acabat el test!",
+    "text": "Qui sóc? Toca la imatge per descobrir-ho.",
     "scoreLabel": "encerts a la primera",
     "revealLabel": "Descobreix qui t'ha fet l'amic invisible",
-    "revealImage": "img/reveal.svg",
-    "revealAlt": "Foto del teu amic invisible",
-    "revealCaption": "Sorpresa! Era jo. Bon Nadal!",
-    "button": "Torna a jugar"
+    "revealImage": "img/yo.jpeg",
+    "revealAlt": "Foto del Pau",
+    "revealCaption": "Pau",
+    "button": "Torna a començar el test"
   }
 }

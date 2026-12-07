@@ -77,8 +77,10 @@ export function animateQuestionIn() {
 
   gsap.timeline({ defaults: { ease: 'power3.out' } })
     .from('#counter-current', { yPercent: 100, duration: 0.6 })
+    .from('#question-kicker', { x: -20, autoAlpha: 0, duration: 0.5 }, '<')
     .from('.progress__item.is-current', { scale: 0, duration: 0.6, ease: 'back.out(3)' }, '<')
     .from(titleSplit.words, { yPercent: 110, duration: 0.7, stagger: 0.05 }, '<0.1')
+    .from('#question-image', { y: 30, rotation: -3, scale: 0.92, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.6)' }, '-=0.5')
     .from('.answer', {
       y: 48,
       scale: 0.9,
@@ -137,7 +139,8 @@ function playSheetEntrance(sheet) {
       { scale: 2.4, rotation: -28, autoAlpha: 0 },
       { scale: 1, rotation: -8, autoAlpha: 1, duration: 0.3, ease: 'power4.in' }, '-=0.25')
     .to(sheet, { keyframes: { y: [0, 8, -4, 0] }, duration: 0.3, ease: 'none' })
-    .from(['#feedback-image', '#feedback-reply', '#feedback-actions .btn'], {
+    .from('#feedback-image', { scale: 0, rotation: -25, duration: 0.6, ease: 'back.out(2)' }, '-=0.15')
+    .from(['#feedback-reply', '#feedback-actions .btn'], {
       y: 16,
       autoAlpha: 0,
       duration: 0.4,
@@ -176,7 +179,8 @@ export function animateResult(score) {
     .to(scoreCounter, { value: score, duration: 1, onUpdate: showScore }, '<')
     .from(titleSplit.chars, { yPercent: 110, duration: 0.6, stagger: 0.04, ease: 'back.out(2)' }, '<0.1')
     .from('#result-text', { y: 20, autoAlpha: 0, duration: 0.5 }, '<0.3')
-    .from('#reveal-card', { y: 60, rotation: -8, scale: 0.8, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.6)' }, '<0.1');
+    .from('#reveal-card', { y: 60, rotation: -8, scale: 0.8, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.6)' }, '<0.1')
+    .from('#restart-button', { y: 20, autoAlpha: 0, duration: 0.5 }, '-=0.3');
 }
 
 // Horizontal flip: a small squash (anticipation), then a half turn on the Y axis
@@ -192,5 +196,5 @@ export function flipRevealCard() {
 
 export function animateRevealDetails(card) {
   launchConfetti(card);
-  gsap.from(['#reveal-caption', '#restart-button'], { y: 20, autoAlpha: 0, duration: 0.5, stagger: 0.12, ease: 'power3.out' });
+  gsap.from('#reveal-caption', { scale: 0.4, rotation: -6, autoAlpha: 0, duration: 0.7, ease: 'back.out(2.2)' });
 }

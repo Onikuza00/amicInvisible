@@ -59,7 +59,10 @@
   --app-max-height: 860px;
   --gift-size: 148px;
   --ribbon-width: 56px;
-  --reveal-width: min(64vw, 240px);
+  --question-image-max: 28dvh;
+  --sheet-photo-width: 256px;
+  --sheet-photo-max-height: 42dvh;
+  --reveal-width: min(84vw, 340px);
   --reveal-ribbon: 36px;
   --reveal-mark-size: 96px;
   --reveal-perspective: 1000px;}
@@ -323,6 +326,18 @@ button {
   color: var(--color-ink-soft);
 }
 
+.question__kicker {
+  align-self: flex-start;
+  margin-top: var(--space-xl);
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ribbon-soft);
+  color: var(--color-ribbon);
+  font-size: var(--text-s);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
 .question__title {
   margin-block: var(--space-xl) var(--space-l);
   font-size: var(--text-question);
@@ -333,14 +348,37 @@ button {
   text-wrap: balance;
 }
 
+.question__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  /* Keeps the answers on screen on short phones */
+  max-height: var(--question-image-max);
+  margin-bottom: var(--space-l);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-hard);
+  background-color: var(--color-paper-deep);
+  object-fit: cover;
+}
+
+/* With a kicker on top, the title sits right below it */
+.question__kicker:not([hidden]) + .question__title {
+  margin-top: var(--space-s);
+}
+
 .answers {
   display: grid;
   gap: var(--space-s);
   margin-top: auto;
 }
 
-.answers--media {
+.answers--media,
+.answers--compact {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.answers--compact .answer {
+  font-size: var(--text-m);
 }
 
 .answer {
@@ -456,10 +494,16 @@ button {
   text-wrap: balance;
 }
 
+/* The revealed name: big, like the titles */
 .result__caption {
-  margin-top: var(--space-l);
-  font-size: var(--text-l);
-  font-weight: 700;
+  /* Space reserved before the reveal, so the restart button doesn't jump */
+  min-height: 1.1em;
+  margin-top: var(--space-m);
+  color: var(--color-ribbon);
+  font-size: var(--text-display);
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -468,7 +512,8 @@ button {
 .reveal-card {
   align-self: center;
   width: var(--reveal-width);
-  aspect-ratio: 3 / 4;
+  /* Landscape, same shape as the reveal photo, so nothing gets cropped */
+  aspect-ratio: 4 / 3;
   margin-top: var(--space-l);
   padding: 0;
   border: 0;
@@ -628,13 +673,25 @@ button {
   color: var(--color-ribbon);
 }
 
+/* Stamp on top, photo below it */
+.sheet__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+/* Tilted like a polaroid; `rotate` is its own property, so GSAP's rotation adds to it */
 .sheet__image {
-  width: 100%;
-  max-height: 32dvh;
-  margin-top: var(--space-l);
+  width: var(--sheet-photo-width);
+  aspect-ratio: 3 / 4;
+  /* On short phones the photo shrinks before the buttons fall off screen */
+  max-height: var(--sheet-photo-max-height);
   border: var(--border);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-hard);
   object-fit: cover;
+  rotate: 4deg;
 }
 
 .sheet__reply {

@@ -39,7 +39,9 @@
         </p>
       </header>
 
+      <p class="question__kicker" id="question-kicker" hidden></p>
       <h2 class="question__title" id="question-title"></h2>
+      <img class="question__image" id="question-image" alt="" hidden>
       <div class="answers" id="answers"></div>
     </section>
 
@@ -64,13 +66,15 @@
       </button>
 
       <p class="result__caption" id="reveal-caption" aria-live="polite"></p>
-      <button class="btn btn--primary screen__cta" id="restart-button" type="button"></button>
+      <button class="btn btn--secondary screen__cta" id="restart-button" type="button"></button>
     </section>
   </main>
 
   <dialog class="sheet" id="feedback-sheet" aria-labelledby="feedback-stamp" aria-describedby="feedback-reply">
-    <p class="sheet__stamp" id="feedback-stamp"></p>
-    <img class="sheet__image" id="feedback-image" alt="" hidden>
+    <div class="sheet__hero">
+      <p class="sheet__stamp" id="feedback-stamp"></p>
+      <img class="sheet__image" id="feedback-image" alt="" hidden>
+    </div>
     <p class="sheet__reply" id="feedback-reply"></p>
     <div class="sheet__actions" id="feedback-actions"></div>
   </dialog>

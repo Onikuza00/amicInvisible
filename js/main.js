@@ -12,7 +12,7 @@ import {
   disableFeedbackActions,
   renderResult,
   disableRevealCard,
-  showRevealDetails,
+  showRevealCaption,
 } from './render.js';
 import {
   setupMotion,
@@ -135,7 +135,7 @@ async function handleRevealClick(event) {
   const card = event.currentTarget;
   disableRevealCard(card);
   await flipRevealCard();
-  showRevealDetails(state.quiz.result.revealCaption);
+  showRevealCaption(state.quiz.result.revealCaption);
   animateRevealDetails(card);
 }
 
@@ -152,9 +152,10 @@ function handleAnswerClick(event) {
   registerAnswer(answer, button);
 
   renderFeedback(answer, {
+    question: getCurrentQuestion(),
+    quiz: state.quiz,
     isLastQuestion: isLastQuestion(),
     canGiveHint: getHintCandidates().length > 0,
-    labels: state.quiz.labels,
   });
   openSheet();
 }

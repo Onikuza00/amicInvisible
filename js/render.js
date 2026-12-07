@@ -26,11 +26,28 @@ export function renderLoadError() {
 /* ---------- Question ---------- */
 
 export function renderQuestion(question, index, total) {
+  renderQuestionKicker(question.kicker);
   setText('#question-title', question.question);
   setText('#counter-current', formatNumber(index + 1));
   setText('#counter-total', `/${formatNumber(total)}`);
   renderProgress(index, total);
-  renderAnswers(question.answers);
+  renderQuestionImage(question.image);
+  renderAnswers(question.answers, Boolean(question.image));
+}
+
+// Optional: a small label above the question, like "TEST DE MEMÒRIA:"
+function renderQuestionKicker(text) {
+  const kicker = document.querySelector('#question-kicker');
+  kicker.hidden = !text;
+  kicker.textContent = text ?? '';
+}
+
+// Optional: a general picture for questions whose answers are only text
+function renderQuestionImage(src) {
+  const image = document.querySelector('#question-image');
+  image.hidden = !src;
+  if (!src) return;
+  image.src = src;
 }
 
 function renderProgress(currentIndex, total) {
@@ -46,10 +63,14 @@ function renderProgress(currentIndex, total) {
   }
 }
 
-function renderAnswers(answers) {
+function renderAnswers(answers, hasQuestionImage) {
   const container = document.querySelector('#answers');
   const hasMedia = answers.some((answer) => answer.type !== 'text');
+  // A question picture takes room: 4 text answers go in a 2x2 grid so they still fit
+  const isCompact = hasQuestionImage && answers.length === 4;
+
   container.classList.toggle('answers--media', hasMedia);
+  container.classList.toggle('answers--compact', isCompact);
   container.replaceChildren(...answers.map(createAnswerButton));
 }
 
@@ -126,20 +147,28 @@ export function setAnswersDisabled(isDisabled) {
 /* ---------- Feedback sheet ---------- */
 
 export function renderFeedback(answer, options) {
-  const { isLastQuestion, canGiveHint, labels } = options;
+  const { question, quiz, isLastQuestion, canGiveHint } = options;
+  const labels = quiz.labels;
   const sheet = document.querySelector('#feedback-sheet');
   sheet.classList.toggle('sheet--correct', answer.correct);
   sheet.classList.toggle('sheet--wrong', !answer.correct);
 
   setText('#feedback-stamp', answer.correct ? labels.correct : labels.wrong);
   setText('#feedback-reply', answer.reply);
-  renderFeedbackImage(answer.replyImage);
+  renderFeedbackImage(getFeedbackImage(answer, question, quiz));
 
   if (answer.correct) {
     renderCorrectActions(isLastQuestion, labels);
     return;
   }
   renderWrongActions(canGiveHint, labels);
+}
+
+// From most specific to most general: the answer, then its question, then the whole quiz
+function getFeedbackImage(answer, question, quiz) {
+  if (answer.replyImage) return answer.replyImage;
+  if (answer.correct) return question.correctImage ?? quiz.correctImage;
+  return question.wrongImage ?? quiz.wrongImage;
 }
 
 function renderFeedbackImage(src) {
@@ -193,7 +222,7 @@ export function renderResult(result, total) {
   renderRevealCard(result);
 }
 
-// The card starts closed: no caption and no restart button until it's flipped
+// The card starts closed: the caption only appears once it's flipped
 function renderRevealCard(result) {
   const card = document.querySelector('#reveal-card');
   const image = document.querySelector('#reveal-image');
@@ -201,18 +230,15 @@ function renderRevealCard(result) {
   card.setAttribute('aria-label', result.revealLabel);
   image.src = result.revealImage;
   image.alt = result.revealAlt;
-
   setText('#reveal-caption', '');
-  document.querySelector('#restart-button').hidden = true;
 }
 
 export function disableRevealCard(card) {
   card.disabled = true;
 }
 
-export function showRevealDetails(caption) {
+export function showRevealCaption(caption) {
   setText('#reveal-caption', caption);
-  document.querySelector('#restart-button').hidden = false;
 }
 
 /* ---------- Helpers ---------- */
