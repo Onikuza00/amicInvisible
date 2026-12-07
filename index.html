@@ -44,18 +44,26 @@
     </section>
 
     <section class="screen screen--result" data-screen="result" aria-labelledby="result-title" hidden>
-      <div class="gift" id="result-gift" aria-hidden="true">
-        <div class="gift__lid" id="result-lid"></div>
-        <div class="gift__box"></div>
-      </div>
-
-      <p class="result__score">
-        <span class="result__score-value" id="result-score"></span>
-        <span class="result__score-total" id="result-total"></span>
+      <p class="result__badge" id="result-badge">
+        <span class="result__score" id="result-score"></span><span id="result-total"></span>
+        <span id="result-score-label"></span>
       </p>
-      <p class="result__score-label" id="result-score-label"></p>
       <h2 class="result__title" id="result-title"></h2>
       <p class="result__text" id="result-text"></p>
+
+      <!-- Flip card: mystery front, photo on the back -->
+      <button class="reveal-card" id="reveal-card" type="button">
+        <span class="reveal-card__inner" id="reveal-card-inner">
+          <span class="reveal-card__face reveal-card__face--front">
+            <span class="reveal-card__mark" aria-hidden="true">?</span>
+          </span>
+          <span class="reveal-card__face reveal-card__face--back">
+            <img class="reveal-card__image" id="reveal-image" alt="">
+          </span>
+        </span>
+      </button>
+
+      <p class="result__caption" id="reveal-caption" aria-live="polite"></p>
       <button class="btn btn--primary screen__cta" id="restart-button" type="button"></button>
     </section>
   </main>

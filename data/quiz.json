@@ -11,7 +11,7 @@
     "next": "Següent pregunta",
     "finish": "Mira el resultat",
     "retry": "Torna-ho a provar",
-    "skip": "Continua igualment"
+    "hint": "Dona'm una pista"
   },
   "questions": [
     {
@@ -58,9 +58,13 @@
     }
   ],
   "result": {
-    "title": "Has superat el test",
-    "text": "Ara et toca trobar el regal. Última pista: busca on guardes les coses importants.",
+    "title": "Enhorabona!",
+    "text": "Has superat el test. Toca la imatge per descobrir qui t'ha fet l'amic invisible.",
     "scoreLabel": "encerts a la primera",
+    "revealLabel": "Descobreix qui t'ha fet l'amic invisible",
+    "revealImage": "img/reveal.svg",
+    "revealAlt": "Foto del teu amic invisible",
+    "revealCaption": "Sorpresa! Era jo. Bon Nadal!",
     "button": "Torna a jugar"
   }
 }

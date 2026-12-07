@@ -100,17 +100,33 @@ export function markAnswer(button, isCorrect) {
   button.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
 }
 
-// Failed answers stay disabled so they can't be picked twice
+// Answers still in play: not failed and not removed by a hint
+export function getAvailableAnswerButtons() {
+  const buttons = [...document.querySelectorAll('.answer')];
+  return buttons.filter((button) => !isOutOfPlay(button));
+}
+
+function isOutOfPlay(button) {
+  return button.classList.contains('is-wrong') || button.classList.contains('is-eliminated');
+}
+
+export function markEliminated(button) {
+  button.classList.add('is-eliminated');
+  button.disabled = true;
+}
+
+// Answers out of play stay disabled so they can't be picked again
 export function setAnswersDisabled(isDisabled) {
   const buttons = document.querySelectorAll('.answer');
   buttons.forEach((button) => {
-    button.disabled = isDisabled || button.classList.contains('is-wrong');
+    button.disabled = isDisabled || isOutOfPlay(button);
   });
 }
 
 /* ---------- Feedback sheet ---------- */
 
-export function renderFeedback(answer, isLastQuestion, labels) {
+export function renderFeedback(answer, options) {
+  const { isLastQuestion, canGiveHint, labels } = options;
   const sheet = document.querySelector('#feedback-sheet');
   sheet.classList.toggle('sheet--correct', answer.correct);
   sheet.classList.toggle('sheet--wrong', !answer.correct);
@@ -118,7 +134,12 @@ export function renderFeedback(answer, isLastQuestion, labels) {
   setText('#feedback-stamp', answer.correct ? labels.correct : labels.wrong);
   setText('#feedback-reply', answer.reply);
   renderFeedbackImage(answer.replyImage);
-  renderFeedbackActions(answer.correct, isLastQuestion, labels);
+
+  if (answer.correct) {
+    renderCorrectActions(isLastQuestion, labels);
+    return;
+  }
+  renderWrongActions(canGiveHint, labels);
 }
 
 function renderFeedbackImage(src) {
@@ -128,19 +149,19 @@ function renderFeedbackImage(src) {
   image.src = src;
 }
 
-function renderFeedbackActions(isCorrect, isLastQuestion, labels) {
+function renderCorrectActions(isLastQuestion, labels) {
   const actions = document.querySelector('#feedback-actions');
   const nextLabel = isLastQuestion ? labels.finish : labels.next;
+  actions.replaceChildren(createActionButton(nextLabel, 'next', 'primary'));
+}
 
-  if (isCorrect) {
-    actions.replaceChildren(createActionButton(nextLabel, 'next', 'primary'));
-    return;
-  }
+// The hint only shows up while there is still a wrong answer left to remove
+function renderWrongActions(canGiveHint, labels) {
+  const actions = document.querySelector('#feedback-actions');
+  actions.replaceChildren(createActionButton(labels.retry, 'retry', 'primary'));
 
-  actions.replaceChildren(
-    createActionButton(labels.retry, 'retry', 'primary'),
-    createActionButton(labels.skip, 'next', 'secondary'),
-  );
+  if (!canGiveHint) return;
+  actions.append(createActionButton(labels.hint, 'hint', 'secondary'));
 }
 
 function createActionButton(text, action, variant) {
@@ -169,6 +190,29 @@ export function renderResult(result, total) {
   setText('#result-title', result.title);
   setText('#result-text', result.text);
   setText('#restart-button', result.button);
+  renderRevealCard(result);
+}
+
+// The card starts closed: no caption and no restart button until it's flipped
+function renderRevealCard(result) {
+  const card = document.querySelector('#reveal-card');
+  const image = document.querySelector('#reveal-image');
+  card.disabled = false;
+  card.setAttribute('aria-label', result.revealLabel);
+  image.src = result.revealImage;
+  image.alt = result.revealAlt;
+
+  setText('#reveal-caption', '');
+  document.querySelector('#restart-button').hidden = true;
+}
+
+export function disableRevealCard(card) {
+  card.disabled = true;
+}
+
+export function showRevealDetails(caption) {
+  setText('#reveal-caption', caption);
+  document.querySelector('#restart-button').hidden = false;
 }
 
 /* ---------- Helpers ---------- */

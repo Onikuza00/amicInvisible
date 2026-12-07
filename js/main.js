@@ -5,22 +5,29 @@ import {
   renderLoadError,
   renderQuestion,
   markAnswer,
+  markEliminated,
+  getAvailableAnswerButtons,
   setAnswersDisabled,
   renderFeedback,
   disableFeedbackActions,
   renderResult,
+  disableRevealCard,
+  showRevealDetails,
 } from './render.js';
 import {
   setupMotion,
   animateIntro,
-  stopGiftWiggle,
+  stopIdleWiggle,
   playWrapTransition,
   animateQuestionIn,
   animateAnswerChoice,
   resetAnswerChoice,
+  animateElimination,
   openSheet,
   closeSheet,
   animateResult,
+  flipRevealCard,
+  animateRevealDetails,
 } from './animations.js';
 import { launchConfetti } from './confetti.js';
 
@@ -51,7 +58,18 @@ async function init() {
 
   renderIntro(state.quiz.intro);
   bindEvents();
+
+  // Preview shortcut: index.html?preview=result jumps straight to the final reveal
+  if (isResultPreview()) {
+    showResult();
+    return;
+  }
   animateIntro();
+}
+
+function isResultPreview() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('preview') === 'result';
 }
 
 async function loadQuiz() {
@@ -68,6 +86,7 @@ function bindEvents() {
   // Event delegation: one listener for buttons that are re-created on every question
   document.querySelector('#answers').addEventListener('click', handleAnswerClick);
   document.querySelector('#feedback-actions').addEventListener('click', handleFeedbackAction);
+  document.querySelector('#reveal-card').addEventListener('click', handleRevealClick);
   // Esc would close the sheet without choosing what comes next
   document.querySelector('#feedback-sheet').addEventListener('cancel', (event) => event.preventDefault());
 }
@@ -76,7 +95,7 @@ function bindEvents() {
 
 function startQuiz() {
   state.score = 0;
-  stopGiftWiggle();
+  stopIdleWiggle();
   goToQuestion(0);
 }
 
@@ -112,19 +131,31 @@ function showResult() {
   });
 }
 
+async function handleRevealClick(event) {
+  const card = event.currentTarget;
+  disableRevealCard(card);
+  await flipRevealCard();
+  showRevealDetails(state.quiz.result.revealCaption);
+  animateRevealDetails(card);
+}
+
 /* ---------- Answers ---------- */
 
 function handleAnswerClick(event) {
   const button = event.target.closest('.answer');
   if (!button) return;
 
-  const answer = getCurrentQuestion().answers[Number(button.dataset.index)];
+  const answer = getAnswerFromButton(button);
   setAnswersDisabled(true);
   markAnswer(button, answer.correct);
   animateAnswerChoice(button, answer.correct);
   registerAnswer(answer, button);
 
-  renderFeedback(answer, isLastQuestion(), state.quiz.labels);
+  renderFeedback(answer, {
+    isLastQuestion: isLastQuestion(),
+    canGiveHint: getHintCandidates().length > 0,
+    labels: state.quiz.labels,
+  });
   openSheet();
 }
 
@@ -147,21 +178,49 @@ async function handleFeedbackAction(event) {
   const button = event.target.closest('[data-action]');
   if (!button) return;
 
+  const action = button.dataset.action;
   disableFeedbackActions();
   await closeSheet();
 
-  if (button.dataset.action === 'retry') {
-    setAnswersDisabled(false);
-    resetAnswerChoice();
+  if (action === 'next') {
+    goToNextStep();
     return;
   }
-  goToNextStep();
+
+  // "retry" and "hint" both go back to the same question; the hint also removes an answer
+  if (action === 'hint') {
+    giveHint();
+  }
+  setAnswersDisabled(false);
+  resetAnswerChoice();
+}
+
+/* ---------- Hint ---------- */
+
+// Wrong answers that are still in play: one of them can be removed
+function getHintCandidates() {
+  const buttons = getAvailableAnswerButtons();
+  return buttons.filter((button) => !getAnswerFromButton(button).correct);
+}
+
+function giveHint() {
+  const candidates = getHintCandidates();
+  if (candidates.length === 0) return;
+
+  const randomIndex = Math.floor(Math.random() * candidates.length);
+  const discardedButton = candidates[randomIndex];
+  markEliminated(discardedButton);
+  animateElimination(discardedButton);
 }
 
 /* ---------- Helpers ---------- */
 
 function getCurrentQuestion() {
   return state.quiz.questions[state.currentIndex];
+}
+
+function getAnswerFromButton(button) {
+  return getCurrentQuestion().answers[Number(button.dataset.index)];
 }
 
 function getTotalQuestions() {

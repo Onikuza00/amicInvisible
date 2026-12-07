@@ -6,7 +6,8 @@ import { prefersReducedMotion } from './motion.js';
 const SHEET_DELAY = 0.6;
 const REDUCED_MOTION_SPEED = 20;
 
-let giftWiggle = null;
+// Only one screen is visible at a time, so one idle "tap me" wiggle is enough
+let idleWiggle = null;
 let isTransitioning = false;
 
 export function setupMotion() {
@@ -22,30 +23,31 @@ export function setupMotion() {
 export function animateIntro() {
   const titleSplit = SplitText.create('#intro-title', { type: 'words', mask: 'words' });
 
-  gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: startGiftWiggle })
+  gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => startIdleWiggle('#intro-gift', '50% 100%') })
     .from('#intro-eyebrow', { y: 20, autoAlpha: 0, duration: 0.5 })
     .from('#intro-gift', { scale: 0, rotation: -25, duration: 0.9, ease: 'back.out(1.8)' }, '<0.1')
     .from(titleSplit.words, { yPercent: 110, duration: 0.8, stagger: 0.06 }, '<0.2')
     .from(['#intro-text', '#start-button'], { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.1 }, '<0.3');
 }
 
-function startGiftWiggle() {
+function startIdleWiggle(target, transformOrigin) {
   if (prefersReducedMotion) return;
 
-  giftWiggle = gsap.to('#intro-gift', {
+  stopIdleWiggle();
+  idleWiggle = gsap.to(target, {
     keyframes: { rotation: [0, -7, 6, -4, 3, 0] },
     duration: 0.9,
     ease: 'none',
     repeat: -1,
     repeatDelay: 2.2,
-    transformOrigin: '50% 100%',
+    transformOrigin,
   });
 }
 
-export function stopGiftWiggle() {
-  if (!giftWiggle) return;
-  giftWiggle.kill();
-  giftWiggle = null;
+export function stopIdleWiggle() {
+  if (!idleWiggle) return;
+  idleWiggle.kill();
+  idleWiggle = null;
 }
 
 /* ---------- Page transition: the screen gets wrapped and unwrapped ---------- */
@@ -104,9 +106,17 @@ export function animateAnswerChoice(selectedButton, isCorrect) {
   });
 }
 
-// After "try again": everything back to normal except the answers already failed
+// After "try again": everything back to normal except the answers out of play
 export function resetAnswerChoice() {
-  gsap.to('.answer:not(.is-wrong)', { scale: 1, autoAlpha: 1, duration: 0.3 });
+  gsap.to('.answer:not(.is-wrong):not(.is-eliminated)', { scale: 1, autoAlpha: 1, duration: 0.3 });
+}
+
+// Hint: the discarded answer lights up, shakes its head "no" and fades out
+export function animateElimination(button) {
+  gsap.timeline()
+    .to(button, { scale: 1, autoAlpha: 1, duration: 0.2 })
+    .to(button, { keyframes: { rotation: [0, -4, 4, -3, 2, 0] }, duration: 0.5, ease: 'none' })
+    .to(button, { scale: 0.94, autoAlpha: 0.35, duration: 0.4, ease: 'power2.out' });
 }
 
 /* ---------- Feedback sheet ---------- */
@@ -156,11 +166,31 @@ export function animateResult(score) {
   const scoreElement = document.querySelector('#result-score');
   const scoreCounter = { value: 0 };
   const showScore = () => { scoreElement.textContent = Math.round(scoreCounter.value); };
+  const titleSplit = SplitText.create('#result-title', { type: 'chars', mask: 'chars' });
 
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .from('#result-gift', { scale: 0, rotation: 20, duration: 0.8, ease: 'back.out(1.8)' })
-    .fromTo('#result-lid', { x: 0, y: 0, rotation: 0 }, { x: 18, y: -64, rotation: 24, duration: 0.6, ease: 'back.out(2.5)' })
-    .call(() => launchConfetti(document.querySelector('#result-lid')))
+  // Playing again: the card must start closed
+  gsap.set('#reveal-card-inner', { rotationY: 0 });
+
+  gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => startIdleWiggle('#reveal-card', '50% 50%') })
+    .from('#result-badge', { y: -20, autoAlpha: 0, duration: 0.5 })
     .to(scoreCounter, { value: score, duration: 1, onUpdate: showScore }, '<')
-    .from(['#result-title', '#result-text', '#restart-button'], { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.1 }, '<0.2');
+    .from(titleSplit.chars, { yPercent: 110, duration: 0.6, stagger: 0.04, ease: 'back.out(2)' }, '<0.1')
+    .from('#result-text', { y: 20, autoAlpha: 0, duration: 0.5 }, '<0.3')
+    .from('#reveal-card', { y: 60, rotation: -8, scale: 0.8, autoAlpha: 0, duration: 0.9, ease: 'back.out(1.6)' }, '<0.1');
+}
+
+// Horizontal flip: a small squash (anticipation), then a half turn on the Y axis
+export function flipRevealCard() {
+  stopIdleWiggle();
+  return new Promise((resolve) => {
+    gsap.timeline({ onComplete: resolve })
+      .to('#reveal-card', { rotation: 0, scale: 0.94, duration: 0.15, ease: 'power2.out' })
+      .to('#reveal-card-inner', { rotationY: 180, duration: 1, ease: 'back.out(1.2)' })
+      .to('#reveal-card', { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.5)' }, '<0.3');
+  });
+}
+
+export function animateRevealDetails(card) {
+  launchConfetti(card);
+  gsap.from(['#reveal-caption', '#restart-button'], { y: 20, autoAlpha: 0, duration: 0.5, stagger: 0.12, ease: 'power3.out' });
 }

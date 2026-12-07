@@ -25,7 +25,7 @@
   --text-l: 1.25rem;
   --text-counter: 2.5rem;
   --text-stamp: 3rem;
-  --text-score: 5rem;
+  --text-mark: 3.5rem;
   --text-display: clamp(2.4rem, 11vw, 3.25rem);
   --text-question: clamp(1.85rem, 8.4vw, 2.5rem);
 
@@ -59,7 +59,10 @@
   --app-max-height: 860px;
   --gift-size: 148px;
   --ribbon-width: 56px;
-}
+  --reveal-width: min(64vw, 240px);
+  --reveal-ribbon: 36px;
+  --reveal-mark-size: 96px;
+  --reveal-perspective: 1000px;}
 
 /* ---------- Base ---------- */
 
@@ -384,7 +387,15 @@ button {
   background-color: var(--color-ribbon-soft);
 }
 
-.answer.is-wrong .answer__label {
+/* Removed by a hint: a dashed "cut-out" with no depth */
+.answer.is-eliminated {
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.answer.is-wrong .answer__label,
+.answer.is-eliminated .answer__label {
   text-decoration: line-through;
   text-decoration-thickness: 2px;
 }
@@ -414,24 +425,8 @@ button {
   text-align: center;
 }
 
-.result__score {
-  font-weight: 800;
-  font-stretch: 75%;
-  line-height: 1;
-}
-
-.result__score-value {
-  font-size: var(--text-score);
-}
-
-.result__score-total {
-  font-size: var(--text-counter);
-  color: var(--color-ink-soft);
-}
-
-.result__score-label {
+.result__badge {
   align-self: center;
-  margin-top: var(--space-xs);
   padding: var(--space-2xs) var(--space-s);
   border-radius: var(--radius-pill);
   background-color: var(--color-pine-soft);
@@ -440,13 +435,18 @@ button {
   font-weight: 700;
 }
 
-.result__title {
-  margin-top: var(--space-l);
-  font-size: var(--text-question);
+.result__score {
+  font-size: var(--text-l);
   font-weight: 800;
-  font-stretch: 85%;
-  line-height: 1.08;
-  text-wrap: balance;
+}
+
+.result__title {
+  margin-top: var(--space-m);
+  font-size: var(--text-display);
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 .result__text {
@@ -454,6 +454,122 @@ button {
   font-size: var(--text-l);
   color: var(--color-ink-soft);
   text-wrap: balance;
+}
+
+.result__caption {
+  margin-top: var(--space-l);
+  font-size: var(--text-l);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* ---------- Reveal flip card ---------- */
+
+.reveal-card {
+  align-self: center;
+  width: var(--reveal-width);
+  aspect-ratio: 3 / 4;
+  margin-top: var(--space-l);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* Depth for the 3D flip of the inner element */
+  perspective: var(--reveal-perspective);
+}
+
+.reveal-card:disabled {
+  cursor: default;
+}
+
+.reveal-card:focus-visible {
+  border-radius: var(--radius-card);
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.reveal-card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Children keep their own 3D position instead of being flattened */
+  transform-style: preserve-3d;
+}
+
+/* Both faces sit on top of each other; the one facing away is invisible */
+.reveal-card__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-hard);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.reveal-card__face--front {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-pine) 0 22px,
+    var(--color-pine-light) 22px 44px
+  );
+}
+
+/* Ribbon cross over the wrapping paper */
+.reveal-card__face--front::before,
+.reveal-card__face--front::after {
+  content: "";
+  position: absolute;
+  background-color: var(--color-ribbon);
+}
+
+.reveal-card__face--front::before {
+  inset: 0 auto;
+  left: 50%;
+  width: var(--reveal-ribbon);
+  translate: -50% 0;
+  border-inline: var(--border);
+}
+
+.reveal-card__face--front::after {
+  inset: 50% 0 auto;
+  height: var(--reveal-ribbon);
+  translate: 0 -50%;
+  border-block: var(--border);
+}
+
+.reveal-card__mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--reveal-mark-size);
+  aspect-ratio: 1;
+  border: var(--border);
+  border-radius: 50%;
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-hard);
+  color: var(--color-ribbon);
+  font-size: var(--text-mark);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* The back starts already turned, so it faces forward once the card flips */
+.reveal-card__face--back {
+  background-color: var(--color-paper-deep);
+  transform: rotateY(180deg);
+}
+
+.reveal-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ---------- Feedback bottom sheet ---------- */

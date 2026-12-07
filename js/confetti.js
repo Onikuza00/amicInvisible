@@ -32,8 +32,8 @@ function createConfettiPiece(origin) {
   gsap.set(piece, {
     x: origin.x,
     y: origin.y,
-    width: gsap.utils.random(6, 12),
-    height: gsap.utils.random(10, 18),
+    width: gsap.utils.random(9, 16),
+    height: gsap.utils.random(14, 24),
   });
   return piece;
 }
