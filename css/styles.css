@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Amigo invisible quiz · mobile first
+   ========================================================================== */
+
+:root {
+  /* Palette: wrapping paper (pine + ribbon red) on warm paper */
+  --color-paper: #f5efe3;
+  --color-paper-deep: #e9dfcb;
+  --color-card: #fffaf1;
+  --color-ink: #211c18;
+  --color-ink-soft: #5e554c;
+  --color-ribbon: #c9372a;
+  --color-ribbon-soft: #f8ddd8;
+  --color-pine: #1f5a45;
+  --color-pine-light: #286c53;
+  --color-pine-soft: #dcebe2;
+  --color-mustard: #f1b52f;
+  --color-white: #ffffff;
+  --color-backdrop: rgb(33 28 24 / 0.55);
+
+  --font-main: "Bricolage Grotesque", system-ui, sans-serif;
+
+  --text-s: 0.875rem;
+  --text-m: 1.0625rem;
+  --text-l: 1.25rem;
+  --text-counter: 2.5rem;
+  --text-stamp: 3rem;
+  --text-score: 5rem;
+  --text-display: clamp(2.4rem, 11vw, 3.25rem);
+  --text-question: clamp(1.85rem, 8.4vw, 2.5rem);
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --gutter: 1.25rem;
+
+  --radius-s: 10px;
+  --radius-card: 18px;
+  --radius-sheet: 28px;
+  --radius-app: 32px;
+  --radius-pill: 999px;
+
+  --border-width: 2px;
+  --border: var(--border-width) solid var(--color-ink);
+  --stamp-border: 4px solid currentColor;
+  --focus-ring: 3px solid var(--color-mustard);
+
+  /* Hard shadow = how deep a button sinks when pressed */
+  --press-depth: 4px;
+  --press-speed: 120ms;
+  --shadow-hard: 0 var(--press-depth) 0 var(--color-ink);
+  --shadow-pressed: 0 0 0 var(--color-ink);
+
+  --tap-min: 56px;
+  --app-max-width: 440px;
+  --app-max-height: 860px;
+  --gift-size: 148px;
+  --ribbon-width: 56px;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Any author `display` rule beats the browser's [hidden] rule, so force it back */
+[hidden] {
+  display: none !important;
+}
+
+body,
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-main);
+  font-size: var(--text-m);
+  line-height: 1.4;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Layout ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: var(--app-max-width);
+  margin-inline: auto;
+  padding:
+    calc(env(safe-area-inset-top) + var(--space-l))
+    var(--gutter)
+    calc(env(safe-area-inset-bottom) + var(--space-l));
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen__cta {
+  margin-top: var(--space-xl);
+}
+
+/* ---------- Buttons and answers share the "press" mechanic ---------- */
+
+.btn,
+.answer {
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* `translate` is its own property, so it never fights GSAP's `transform` */
+  transition:
+    translate var(--press-speed) ease-out,
+    box-shadow var(--press-speed) ease-out;
+}
+
+.btn:active,
+.answer:active:not(:disabled) {
+  translate: 0 var(--press-depth);
+  box-shadow: var(--shadow-pressed);
+}
+
+.btn:focus-visible,
+.answer:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-l);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+.btn--primary {
+  background-color: var(--color-ribbon);
+  color: var(--color-white);
+}
+
+.btn--secondary {
+  background-color: var(--color-card);
+  color: var(--color-ink);
+}
+
+/* ---------- Intro ---------- */
+
+.eyebrow {
+  align-self: flex-start;
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pine-soft);
+  color: var(--color-pine);
+  font-size: var(--text-s);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.intro__title {
+  font-size: var(--text-display);
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.intro__text {
+  max-width: 30ch;
+  margin-top: var(--space-s);
+  font-size: var(--text-l);
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Gift (pure CSS illustration) ---------- */
+
+.gift {
+  position: relative;
+  align-self: center;
+  width: var(--gift-size);
+  aspect-ratio: 1;
+  margin-block: auto;
+  padding-block: var(--space-xl);
+}
+
+.gift__box,
+.gift__lid {
+  position: absolute;
+  border: var(--border);
+  border-radius: var(--radius-s);
+}
+
+.gift__box {
+  inset: 34% 7% 0;
+  background:
+    linear-gradient(90deg, transparent 43%, var(--color-ribbon) 43% 57%, transparent 57%),
+    var(--color-pine);
+  box-shadow: var(--shadow-hard);
+}
+
+.gift__lid {
+  inset: 20% 0 auto;
+  z-index: 1;
+  height: 18%;
+  background:
+    linear-gradient(90deg, transparent 43%, var(--color-ribbon) 43% 57%, transparent 57%),
+    var(--color-pine-light);
+}
+
+/* Bow: two loops sitting on top of the lid */
+.gift__lid::before,
+.gift__lid::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 28%;
+  height: 120%;
+  margin-bottom: calc(var(--border-width) * -1);
+  border: var(--border);
+  background-color: var(--color-ribbon);
+}
+
+.gift__lid::before {
+  right: 50%;
+  border-radius: 60% 10% 10% 60%;
+  transform: rotate(-14deg);
+  transform-origin: bottom right;
+}
+
+.gift__lid::after {
+  left: 50%;
+  border-radius: 10% 60% 60% 10%;
+  transform: rotate(14deg);
+  transform-origin: bottom left;
+}
+
+/* ---------- Question ---------- */
+
+.question__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.progress__item {
+  width: 18px;
+  height: 10px;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-card);
+}
+
+.progress__item.is-done {
+  background-color: var(--color-pine);
+}
+
+.progress__item.is-current {
+  width: 32px;
+  background-color: var(--color-mustard);
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  overflow: hidden;
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 1;
+}
+
+.counter__current {
+  display: inline-block;
+  font-size: var(--text-counter);
+}
+
+.counter__total {
+  font-size: var(--text-l);
+  color: var(--color-ink-soft);
+}
+
+.question__title {
+  margin-block: var(--space-xl) var(--space-l);
+  font-size: var(--text-question);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.answers {
+  display: grid;
+  gap: var(--space-s);
+  margin-top: auto;
+}
+
+.answers--media {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: var(--tap-min);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-card);
+  background-color: var(--color-card);
+  font-size: var(--text-l);
+  font-weight: 600;
+  text-align: left;
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+.answer__key {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background-color: var(--color-paper-deep);
+  font-size: var(--text-s);
+  font-weight: 800;
+}
+
+.answer.is-correct {
+  border-color: var(--color-pine);
+  background-color: var(--color-pine-soft);
+}
+
+.answer.is-correct .answer__key {
+  background-color: var(--color-pine);
+  color: var(--color-white);
+}
+
+.answer.is-wrong {
+  border-color: var(--color-ribbon);
+  background-color: var(--color-ribbon-soft);
+}
+
+.answer.is-wrong .answer__label {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* Media answers: picture on top, key + label below */
+.answers--media .answer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  padding: var(--space-xs) var(--space-xs) var(--space-s);
+  font-size: var(--text-m);
+}
+
+.answer__media {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: var(--space-2xs);
+  border: var(--border);
+  border-radius: var(--radius-s);
+  background-color: var(--color-paper-deep);
+  object-fit: cover;
+}
+
+/* ---------- Result ---------- */
+
+.screen--result {
+  text-align: center;
+}
+
+.result__score {
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.result__score-value {
+  font-size: var(--text-score);
+}
+
+.result__score-total {
+  font-size: var(--text-counter);
+  color: var(--color-ink-soft);
+}
+
+.result__score-label {
+  align-self: center;
+  margin-top: var(--space-xs);
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pine-soft);
+  color: var(--color-pine);
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+
+.result__title {
+  margin-top: var(--space-l);
+  font-size: var(--text-question);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.result__text {
+  margin-top: var(--space-s);
+  font-size: var(--text-l);
+  color: var(--color-ink-soft);
+  text-wrap: balance;
+}
+
+/* ---------- Feedback bottom sheet ---------- */
+
+.sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  padding:
+    var(--space-m)
+    var(--gutter)
+    calc(env(safe-area-inset-bottom) + var(--space-l));
+  border: var(--border);
+  border-bottom: 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.sheet::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 0 auto var(--space-l);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-deep);
+}
+
+.sheet::backdrop {
+  background-color: var(--color-backdrop);
+}
+
+.sheet__stamp {
+  display: inline-block;
+  padding: var(--space-2xs) var(--space-l);
+  border: var(--stamp-border);
+  border-radius: var(--radius-s);
+  font-size: var(--text-stamp);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.sheet--correct .sheet__stamp {
+  background-color: var(--color-pine-soft);
+  color: var(--color-pine);
+}
+
+.sheet--wrong .sheet__stamp {
+  background-color: var(--color-ribbon-soft);
+  color: var(--color-ribbon);
+}
+
+.sheet__image {
+  width: 100%;
+  max-height: 32dvh;
+  margin-top: var(--space-l);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.sheet__reply {
+  margin-top: var(--space-l);
+  font-size: var(--text-l);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.sheet__actions {
+  display: grid;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+}
+
+/* ---------- Wrapping-paper page transition ---------- */
+
+.wrap-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-pine) 0 22px,
+    var(--color-pine-light) 22px 44px
+  );
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Horizontal ribbon band */
+.wrap-transition::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--ribbon-width);
+  translate: 0 -50%;
+  border-block: var(--border);
+  background-color: var(--color-ribbon);
+}
+
+/* Vertical ribbon band, grown by GSAP */
+.wrap-transition__ribbon {
+  position: absolute;
+  inset: 0 auto;
+  left: 50%;
+  z-index: 1;
+  width: var(--ribbon-width);
+  translate: -50% 0;
+  border-inline: var(--border);
+  background-color: var(--color-ribbon);
+  transform-origin: top;
+}
+
+/* ---------- Confetti ---------- */
+
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 2px;
+}
+
+.confetti-piece--ribbon {
+  background-color: var(--color-ribbon);
+}
+
+.confetti-piece--pine {
+  background-color: var(--color-pine);
+}
+
+.confetti-piece--mustard {
+  background-color: var(--color-mustard);
+}
+
+.confetti-piece--ink {
+  background-color: var(--color-ink);
+}
+
+/* ---------- Tablet and desktop: the app becomes a card ---------- */
+
+@media (width >= 768px) {
+  body {
+    display: grid;
+    place-items: center;
+    padding: var(--space-xl);
+    background-image: radial-gradient(var(--color-paper-deep) 2px, transparent 2px);
+    background-size: 24px 24px;
+  }
+
+  .app {
+    width: 100%;
+    min-height: min(var(--app-max-height), calc(100dvh - 2 * var(--space-xl)));
+    padding: var(--space-xl) var(--space-l);
+    border: var(--border);
+    border-radius: var(--radius-app);
+    background-color: var(--color-paper);
+    box-shadow: 0 8px 0 var(--color-ink);
+  }
+
+  .sheet {
+    max-width: var(--app-max-width);
+    margin: auto auto 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .answer {
+    transition: none;
+  }
+}
