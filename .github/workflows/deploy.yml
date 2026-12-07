@@ -1,0 +1,39 @@
+name: Deploy to GitHub Pages
+
+# Every push to main publishes the site as it is: no build step,
+# it's plain HTML, CSS, JS and JSON.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # can also be launched by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Two quick pushes in a row don't step on each other
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The artifact excludes .git and .github by default
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
