@@ -22,10 +22,30 @@
       "correctImage": "img/bien1.jpeg",
       "wrongImage": "img/mal1.jpeg",
       "answers": [
-        { "type": "text", "label": "Tossa de Mar", "correct": false, "reply": "Tossa és preciosa, però no era aquí. Fixa't en les roques." },
-        { "type": "text", "label": "Cap de Creus", "correct": true, "reply": "Exacte! Cap de Creus. Quina memòria!" },
-        { "type": "text", "label": "Empuriabrava", "correct": false, "reply": "Empuriabrava? Allà hi ha canals, no aquestes muntanyes." },
-        { "type": "text", "label": "Sant Feliu de Guíxols", "correct": false, "reply": "Fred, fred. Una mica més al nord." }
+        {
+          "type": "text",
+          "label": "Tossa de Mar",
+          "correct": false,
+          "reply": "No la saps?"
+        },
+        {
+          "type": "text",
+          "label": "Cap de Creus",
+          "correct": true,
+          "reply": "Exacte! Cap de Creus. Quina memòria!"
+        },
+        {
+          "type": "text",
+          "label": "Empuriabrava",
+          "correct": false,
+          "reply": "No la saps?"
+        },
+        {
+          "type": "text",
+          "label": "Sant Feliu de Guíxols",
+          "correct": false,
+          "reply": "No la saps?"
+        }
       ]
     },
     {
@@ -33,51 +53,131 @@
       "question": "On es va fer aquesta foto?",
       "image": "img/02.jpeg",
       "correctImage": "img/bien2.jpeg",
-      "wrongImage": "img/mal1.jpeg",
+      "wrongImage": "img/mal2.jpeg",
       "answers": [
-        { "type": "text", "label": "Verona", "correct": false, "reply": "A prop, a prop! Verona també té castells, però aquí hi havia aigua." },
-        { "type": "text", "label": "Bolzano", "correct": false, "reply": "Massa amunt, cap a les muntanyes. Baixa una mica." },
-        { "type": "text", "label": "Llac de Garda", "correct": true, "reply": "Exacte! Llac de Garda. Quin viatge!" },
-        { "type": "text", "label": "Innsbruck", "correct": false, "reply": "Fred, fred. Això ja és Àustria." }
+        {
+          "type": "text",
+          "label": "Verona",
+          "correct": false,
+          "reply": "Oh, t'has equivocat!"
+        },
+        {
+          "type": "text",
+          "label": "Bolzano",
+          "correct": false,
+          "reply": "Oh, t'has equivocat!"
+        },
+        {
+          "type": "text",
+          "label": "Llac de Garda",
+          "correct": true,
+          "reply": "Exacte! Llac de Garda. Quin viatge!"
+        },
+        {
+          "type": "text",
+          "label": "Innsbruck",
+          "correct": false,
+          "reply": "Oh, t'has equivocat!"
+        }
       ]
     },
     {
       "kicker": "TEST DE MEMÒRIA:",
       "question": "On es va fer aquesta foto?",
       "image": "img/03.jpeg",
-      "correctImage": "img/bien.jpeg",
+      "correctImage": "img/bien3.jpeg",
       "wrongImage": "img/mal1.jpeg",
       "answers": [
-        { "type": "text", "label": "Hotel Carlemany", "correct": false, "reply": "Bon hotel, però no era aquest." },
-        { "type": "text", "label": "Hotel Gala", "correct": true, "reply": "Exacte! Hotel Gala. Quina nit!" },
-        { "type": "text", "label": "Hotel Bellavista", "correct": false, "reply": "Bones vistes, però no és la resposta." },
-        { "type": "text", "label": "Hotel Central", "correct": false, "reply": "Massa senzill per a una ocasió així." }
+        {
+          "type": "text",
+          "label": "Hotel Carlemany",
+          "correct": false,
+          "reply": "No la saps?"
+        },
+        {
+          "type": "text",
+          "label": "Hotel Gala",
+          "correct": true,
+          "reply": "Exacte! Hotel Gala. Quina nit!"
+        },
+        {
+          "type": "text",
+          "label": "Hotel Bellavista",
+          "correct": false,
+          "reply": "No la saps?"
+        },
+        {
+          "type": "text",
+          "label": "Hotel Central",
+          "correct": false,
+          "reply": "No la saps?"
+        }
       ]
     },
     {
       "kicker": "TEST DE MEMÒRIA:",
       "question": "Què estàveu veient?",
       "image": "img/04.jpeg",
-      "correctImage": "img/bien2.jpeg",
-      "wrongImage": "img/mal1.jpeg",
+      "correctImage": "img/bien4.jpeg",
+      "wrongImage": "img/mal2.jpeg",
       "answers": [
-        { "type": "text", "label": "Polònia", "correct": false, "reply": "Gairebé! Humor sí, però no era a la tele." },
-        { "type": "text", "label": "Toni Albà", "correct": true, "reply": "Exacte! Toni Albà. Quines rialles!" },
-        { "type": "text", "label": "El discurs del rei", "correct": false, "reply": "Massa seriós per a aquella nit." },
-        { "type": "text", "label": "Els Pastorets", "correct": false, "reply": "Aquesta toca per Nadal, però no era aquesta." }
+        {
+          "type": "text",
+          "label": "Polònia",
+          "correct": false,
+          "reply": "Oh, t'has equivocat!"
+        },
+        {
+          "type": "text",
+          "label": "Toni Albà",
+          "correct": true,
+          "reply": "Exacte! Toni Albà. Quines rialles!"
+        },
+        {
+          "type": "text",
+          "label": "El discurs del rei",
+          "correct": false,
+          "reply": "Oh, t'has equivocat!"
+        },
+        {
+          "type": "text",
+          "label": "Els Pastorets",
+          "correct": false,
+          "reply": "Oh, t'has equivocat!"
+        }
       ]
     },
     {
       "kicker": "TEST DE MEMÒRIA:",
       "question": "On es va fer aquesta foto?",
       "image": "img/05.jpeg",
-      "correctImage": "img/bien1.jpeg",
+      "correctImage": "img/bien.jpeg",
       "wrongImage": "img/mal1.jpeg",
       "answers": [
-        { "type": "text", "label": "Barcelona", "correct": false, "reply": "A prop, però no." },
-        { "type": "text", "label": "Girona", "correct": true, "reply": "Exacte! Girona, a casa." },
-        { "type": "text", "label": "Tarragona", "correct": false, "reply": "Massa al sud." },
-        { "type": "text", "label": "Japó", "correct": false, "reply": "Ja t'agradaria! Una mica més a prop." }
+        {
+          "type": "text",
+          "label": "Barcelona",
+          "correct": false,
+          "reply": "No la saps?"
+        },
+        {
+          "type": "text",
+          "label": "Girona",
+          "correct": true,
+          "reply": "Exacte! Girona, a casa."
+        },
+        {
+          "type": "text",
+          "label": "Tarragona",
+          "correct": false,
+          "reply": "No la saps?"
+        },
+        {
+          "type": "text",
+          "label": "Japó",
+          "correct": false,
+          "reply": "No la saps?"
+        }
       ]
     }
   ],
