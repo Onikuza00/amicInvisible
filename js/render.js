@@ -31,7 +31,7 @@ export function renderQuestion(question, index, total) {
   setText('#counter-current', formatNumber(index + 1));
   setText('#counter-total', `/${formatNumber(total)}`);
   renderProgress(index, total);
-  renderQuestionImage(question.image);
+  renderQuestionImage(question.image, question.imagePosition);
   renderAnswers(question.answers, Boolean(question.image));
 }
 
@@ -43,11 +43,14 @@ function renderQuestionKicker(text) {
 }
 
 // Optional: a general picture for questions whose answers are only text
-function renderQuestionImage(src) {
+function renderQuestionImage(src, position) {
   const image = document.querySelector('#question-image');
   image.hidden = !src;
   if (!src) return;
+
   image.src = src;
+  // Which part of the photo stays visible when it's cropped (e.g. "50% 15%" keeps the heads)
+  image.style.objectPosition = position ?? '';
 }
 
 function renderProgress(currentIndex, total) {

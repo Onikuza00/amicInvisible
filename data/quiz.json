@@ -112,7 +112,8 @@
           "correct": false,
           "reply": "No la saps?"
         }
-      ]
+      ],
+      "imagePosition": "50% 15%"
     },
     {
       "kicker": "TEST DE MEMÒRIA:",
@@ -178,7 +179,8 @@
           "correct": false,
           "reply": "No la saps?"
         }
-      ]
+      ],
+      "imagePosition": "50% 15%"
     }
   ],
   "result": {
